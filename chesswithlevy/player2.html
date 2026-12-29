@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Evil Lewy Admin (Player 2)</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/lewy-icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        body.admin-body {
+          margin-top: 100px;
+        }
+    </style>
+  </head>
+  <body class="admin-body">
+    <div class="dim-overlay" id="dimOverlay"></div>
+    <svg class="laser-svg" id="laserSvg"></svg>
+
+    <main>
+      <div class="portrait-wrap" id="portraitWrap">
+        <img class="portrait" src="assets/lewy.png" width="360" height="368" alt="Evil Lewy" draggable="false" />
+        <span class="laser-eye left"></span>
+        <span class="laser-eye right"></span>
+      </div>
+
+      <div class="speech" role="status" aria-live="polite" aria-atomic="true">
+        <svg class="speech-tail" viewBox="0 0 34 60" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M34 0 C34 25 26 37 0 41 C6 54 19 60 34 60 Z"></path>
+        </svg>
+        <span class="speech-text"></span>
+      </div>
+
+      <div class="board-window">
+        <div class="board-track"></div>
+      </div>
+    </main>
+
+    <aside class="admin-panel">
+      <h2>EVIL LEWY CONTROLS</h2>
+
+      <div class="admin-section">
+        <button id="btnRotate">🔄 Rotate Board 180°</button>
+        <button id="btnUndo">↩️ Undo</button>
+        <button id="btnClear" class="danger">🗑️ Delete Entire Board</button>
+      </div>
+
+      <div class="admin-section">
+        <label><strong>Laser Eyes</strong></label>
+        <button id="btnChargeLaser">👀 Charge Laser Eyes (OFF)</button>
+        <button id="btnLaserTool">⚡ LASER Tool (OFF)</button>
+        <select id="laserAction">
+          <option value="delete">Action: Delete Piece</option>
+          <option value="summon">Action: Summon Piece</option>
+          <option value="swap">Action: Swap Piece</option>
+          <option value="sticker">Action: Place Sticker</option>
+          <option value="remove-sticker">Action: Remove Sticker</option>
+        </select>
+        <select id="laserPiece">
+          <option value="wK">White King (wK)</option>
+          <option value="wQ">White Queen (wQ)</option>
+          <option value="wR">White Rook (wR)</option>
+          <option value="wB">White Bishop (wB)</option>
+          <option value="wN">White Knight (wN)</option>
+          <option value="wP">White Pawn (wP)</option>
+          <option value="wNR">White Knightrider (wNR)</option>
+          <option value="bK">Black King (bK)</option>
+          <option value="bQ">Black Queen (bQ)</option>
+          <option value="bR">Black Rook (bR)</option>
+          <option value="bB">Black Bishop (bB)</option>
+          <option value="bN">Black Knight (bN)</option>
+          <option value="bP">Black Pawn (bP)</option>
+        </select>
+        <select id="laserSticker">
+          <option value="brilliant.png">Brilliant</option>
+          <option value="strong.png">Strong</option>
+          <option value="best.png">Best</option>
+          <option value="good.png">Good</option>
+          <option value="blorne.png">Blorne</option>
+          <option value="tricky.png">Tricky</option>
+          <option value="forced.png">Forced</option>
+          <option value="book.png">Book</option>
+          <option value="inaccurate.png">Inaccuracy</option>
+          <option value="wrong.png">Wrong</option>
+          <option value="miss.png">Miss</option>
+          <option value="blunder.png">Blunder</option>
+        </select>
+      </div>
+
+      <div class="admin-section">
+        <label for="dimSlider"><strong>Screen Dimmer:</strong> <span id="dimValue">0%</span></label>
+        <input type="range" id="dimSlider" min="0" max="90" value="0" />
+      </div>
+
+      <div class="admin-section">
+        <label><strong>Evil Lewy Speech</strong></label>
+        <form id="p2ChatForm" style="display:flex; gap:6px;">
+          <input type="text" id="p2ChatInput" placeholder="Speak as Lewy..." style="flex:1;" autocomplete="off" />
+          <button type="submit">Say</button>
+        </form>
+        <div class="chat-log" id="chatLog"></div>
+      </div>
+
+      <div class="admin-section">
+        <label><strong>Load Position (puzzles.js)</strong></label>
+        <div class="puzzle-list" id="puzzleList"></div>
+      </div>
+    </aside>
+
+    <script>window.IS_ADMIN = true;</script>
+    <script src="puzzles.js"></script>
+    <script src="engine.js"></script>
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <script src="sync.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

@@ -1,0 +1,465 @@
+:root {
+  --light: #eacfac;
+  --dark: #aa7a5b;
+  --accent: 204 0 255;
+  --hint: rgb(60 55 50 / 38%);
+  background: #272623;
+  --board-size: min(90vw, 60vh, 600px);
+}
+
+@supports (height: 1svh) {
+  :root {
+    --board-size: min(90vw, 60svh, 600px);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+  color: #f3f3f3;
+}
+
+main {
+  position: relative;
+  width: var(--board-size);
+  --speaker-offset: calc(100% + var(--board-size) * 0.022);
+  container-type: inline-size;
+}
+
+.portrait-wrap {
+  position: absolute;
+  bottom: var(--speaker-offset);
+  left: 0;
+  width: 19%;
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: filter 0.3s ease;
+}
+
+.portrait-wrap.laser-charging .portrait {
+  filter: contrast(1.25) brightness(0.9) drop-shadow(0 0 12px rgba(255, 0, 40, 0.85));
+}
+
+.laser-eye {
+  position: absolute;
+  width: 10%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, #ff1e42 45%, rgba(255, 0, 0, 0) 75%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.5);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.laser-eye.left {
+  left: 39%;
+  top: 41%;
+}
+
+.laser-eye.right {
+  left: 60%;
+  top: 41%;
+}
+
+.portrait-wrap.laser-charging .laser-eye {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.7);
+  animation: eyePulse 0.18s infinite alternate;
+}
+
+@keyframes eyePulse {
+  from { transform: translate(-50%, -50%) scale(1.4); }
+  to   { transform: translate(-50%, -50%) scale(2.0); }
+}
+
+.laser-svg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.dim-overlay {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 900;
+  transition: opacity 0.2s linear;
+}
+
+.board-window {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.board-track {
+  --gap: 8%;
+  display: flex;
+  gap: var(--gap);
+  width: 100%;
+  height: 100%;
+}
+
+.board {
+  flex: 0 0 100%;
+  min-width: 0;
+  display: grid;
+  grid-template: repeat(var(--size), 1fr) / repeat(var(--size), 1fr);
+  overflow: hidden;
+  border: 1px solid #383838;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.55s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.board.rotated {
+  transform: rotate(180deg);
+}
+
+.board.rotated .piece {
+  transform: rotate(180deg);
+}
+
+.board.laser-mode .square {
+  cursor: crosshair !important;
+}
+
+.square {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  min-width: 0;
+  background: var(--light);
+  position: relative;
+  border: 0;
+  padding: 0;
+  appearance: none;
+}
+
+.square.dark {
+  background: var(--dark);
+}
+
+.piece {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: relative;
+  grid-area: 1 / 1;
+  pointer-events: none;
+  transition: transform 0.55s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.speech {
+  --paper: #fdfdfd;
+  position: absolute;
+  bottom: var(--speaker-offset);
+  left: 19.4%;
+  right: 0;
+  height: 17.8cqw;
+  display: flex;
+  align-items: center;
+  padding-inline: 4.35cqw 3.2cqw;
+  border-radius: 2.75cqw;
+  background: var(--paper);
+  color: #080808;
+  font: 500 4.3cqw/1.15 system-ui, -apple-system, Segoe UI, sans-serif;
+  letter-spacing: -0.018em;
+  text-wrap: pretty;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.speech.visible {
+  opacity: 1;
+}
+
+.speech.long-quote {
+  font-size: 3.55cqw;
+}
+
+.speech-tail {
+  position: absolute;
+  right: calc(100% - 1px);
+  top: 24%;
+  width: 4.1cqw;
+  height: 7.25cqw;
+  fill: var(--paper);
+}
+
+button.square {
+  font: inherit;
+  color: inherit;
+  border-radius: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.square.source:enabled {
+  cursor: grab;
+  touch-action: none;
+}
+
+.square.selected:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--accent) / 50%);
+}
+
+.square.legal {
+  cursor: pointer;
+}
+
+.square.legal:after {
+  content: "";
+  position: absolute;
+  width: 26.4%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--hint);
+}
+
+.square.legal:has(.piece):after {
+  box-sizing: border-box;
+  width: 92%;
+  background: transparent;
+  border: 0.65cqw solid var(--hint);
+}
+
+.square:focus-visible {
+  outline: 2px solid #5c215d;
+  outline-offset: -3px;
+}
+
+.square.moving {
+  z-index: 1;
+  overflow: visible;
+}
+
+.drag-origin .piece {
+  visibility: hidden;
+}
+
+.drag-piece {
+  position: fixed;
+  z-index: 2;
+  pointer-events: none;
+  object-fit: contain;
+}
+
+.p1-chat {
+  margin-top: 12px;
+  display: block;
+}
+
+.p1-chat textarea {
+  width: 100%;
+  min-height: 54px;
+  max-height: 140px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #4a4742;
+  background: #1c1b19;
+  color: #f3f3f3;
+  font: 400 14px/1.35 system-ui, -apple-system, Segoe UI, sans-serif;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.p1-chat textarea:focus {
+  border-color: #aa7a5b;
+  box-shadow: 0 0 0 2px rgb(170 122 91 / 25%);
+}
+
+body.admin-body {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 24px;
+}
+
+.admin-panel {
+  width: 300px;
+  background: #1e1d1b;
+  border: 1px solid #3a3834;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  z-index: 950;
+}
+
+.admin-panel h2 {
+  margin: 0;
+  font-size: 18px;
+  color: #ff4b6e;
+}
+
+.admin-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid #333;
+  padding-top: 10px;
+}
+
+.admin-panel button,
+.admin-panel select,
+.admin-panel input[type="text"] {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: #2b2926;
+  color: #fff;
+  font-size: 13px;
+}
+
+.admin-panel button {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.admin-panel button.danger {
+  background: #8b1e2d;
+  border-color: #b52a3d;
+}
+
+.admin-panel button.active-toggle {
+  background: #ff1e42;
+  border-color: #ff6b81;
+  box-shadow: 0 0 10px rgba(255, 30, 66, 0.7);
+}
+
+.puzzle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.puzzle-list button {
+  text-align: left;
+  font-weight: 400;
+}
+
+.chat-log {
+  background: #141311;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 8px;
+  height: 90px;
+  overflow-y: auto;
+  font-size: 12px;
+  color: #ddd;
+  
+}
+
+.promo-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.promo-picker {
+  position: fixed;
+  z-index: 9600;
+  background: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: calc(var(--board-size) / var(--promo-size, 8));
+}
+
+.promo-btn {
+  appearance: none;
+  border: 0;
+  background: #ffffff;
+  padding: 6%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.promo-btn:hover {
+  background: #ebecd0;
+}
+
+.promo-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.promo-cancel {
+  appearance: none;
+  border: 0;
+  border-top: 1px solid #e0e0e0;
+  background: #f1f1f1;
+  color: #555;
+  font: 700 13px/1 system-ui, sans-serif;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.promo-cancel:hover {
+  background: #e2e2e2;
+}
+
+.square.highlight-red:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(215, 45, 45, 0.72);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.square-sticker {
+  position: absolute;
+  top: -12%;
+  right: -12%;
+  width: 44%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+  transition: transform 0.55s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.board.rotated .square-sticker {
+  transform: rotate(180deg);
+}
